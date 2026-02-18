@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: faraz-garments-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: faraz_garments
+      - key: REDIS_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: '["https://faraz-garments.vercel.app"]'
+      - key: USE_MOCK_PAYMENTS
+        value: "true"
+      - key: USE_MOCK_SHIPPING
+        value: "true"
+    healthCheckPath: /health
